@@ -1,0 +1,41 @@
+# ── Python virtual environment ───────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Environment variables (NEVER commit these) ────────────────
+.env
+
+# ── Rasa trained models (large files — regenerate with rasa train) ──
+models/
+
+# ── Rasa cache & temp files ───────────────────────────────────
+.rasa/
+results/
+graph.html
+failed_test_stories.yml
+
+# ── Python cache ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+rasa.log
+
+# ── Editor / OS ───────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.sw?
+
+# ── Pytest ───────────────────────────────────────────────────
+.pytest_cache/

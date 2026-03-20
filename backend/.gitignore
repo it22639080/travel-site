@@ -1,0 +1,28 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+
+# ── Environment variables (NEVER commit these) ────────────────
+.env
+.env.local
+.env.production
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+logs/
+
+# ── Build / temp ──────────────────────────────────────────────
+dist/
+tmp/
+
+# ── Editor / OS ───────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.sw?
+
+# ── Test coverage ─────────────────────────────────────────────
+coverage/

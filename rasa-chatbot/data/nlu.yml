@@ -1,0 +1,653 @@
+# ============================================================
+# CEYLON TOURS — Rasa NLU Training Data
+# rasa-chatbot/data/nlu.yml
+# ============================================================
+
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - howdy
+    - hi there
+    - hello there
+    - what's up
+    - hey maya
+    - hi maya
+    - greetings
+    - namaste
+    - ayubowan
+    - hello maya
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - see ya
+    - thanks bye
+    - good night
+    - take care
+    - cheers
+    - that's all thanks
+    - thanks for your help
+    - thanks a lot
+    - thank you so much
+    - great thanks bye
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yep
+    - sure
+    - of course
+    - definitely
+    - absolutely
+    - that sounds great
+    - yes please
+    - ok
+    - great
+    - sounds good
+    - perfect
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - no thanks
+    - not interested
+    - maybe later
+    - i'm fine
+    - that's ok
+
+- intent: ask_best_beaches
+  examples: |
+    - what are the best beaches in sri lanka
+    - where are the nicest beaches
+    - best beach in sri lanka
+    - top beaches sri lanka
+    - which beach should i visit
+    - where can i swim in sri lanka
+    - good beaches for swimming
+    - beach recommendations
+    - nicest beaches to visit
+    - beautiful beaches
+    - sandy beaches in sri lanka
+    - where to relax on the beach
+    - best beaches for tourists
+    - beach holiday in sri lanka
+    - where is the clearest water
+    - prettiest beach
+    - beach near colombo
+    - south coast beaches
+    - east coast beaches
+    - mirissa vs unawatuna
+    - is mirissa beach nice
+    - is unawatuna worth visiting
+
+- intent: ask_best_time_to_visit
+  examples: |
+    - when is the best time to visit sri lanka
+    - best time to go to sri lanka
+    - when should i visit sri lanka
+    - what months are good to visit
+    - when is peak season
+    - best months to travel
+    - when is it sunny in sri lanka
+    - weather in january
+    - weather in [march](month)
+    - weather in [july](month)
+    - weather in [december](month)
+    - when to avoid monsoon
+    - rainy season sri lanka
+    - is it good to visit in [april](month)
+    - can i visit in [august](month)
+    - [november](month) sri lanka weather
+    - [february](month) good time to visit
+    - shoulder season sri lanka
+    - when is it hot in sri lanka
+    - least crowded time to visit
+
+- intent: ask_how_many_days
+  examples: |
+    - how many days do i need in sri lanka
+    - how long should i stay
+    - how long is enough
+    - how many days is ideal
+    - is one week enough
+    - is 7 days enough for sri lanka
+    - is 10 days enough
+    - how long to see everything
+    - how many days for a good trip
+    - minimum days for sri lanka
+    - 5 days in sri lanka is it enough
+    - 2 weeks itinerary
+    - 1 week itinerary
+    - 10 day trip
+
+- intent: ask_visa_requirements
+  examples: |
+    - do i need a visa for sri lanka
+    - visa requirements
+    - how to get a visa
+    - visa application sri lanka
+    - is visa on arrival available
+    - tourist visa sri lanka
+    - eta sri lanka
+    - electronic travel authorization
+    - how much does a visa cost
+    - how long does visa take
+    - visa for british citizens
+    - visa for american passport
+    - do i need a visa from uk
+    - passport requirements
+    - entry requirements
+    - can i get visa on arrival
+
+- intent: ask_weather
+  examples: |
+    - what is the weather like in sri lanka
+    - how hot is it in sri lanka
+    - what temperature is it
+    - is it humid
+    - does it rain a lot
+    - monsoon season
+    - when does it rain
+    - climate in sri lanka
+    - weather forecast sri lanka
+    - should i pack an umbrella
+    - tropical weather
+    - how to prepare for the heat
+
+- intent: ask_destinations
+  examples: |
+    - what are the top destinations in sri lanka
+    - best places to visit in sri lanka
+    - must see places
+    - places not to miss
+    - top tourist spots
+    - what should i see in sri lanka
+    - famous places in sri lanka
+    - most popular destinations
+    - bucket list sri lanka
+    - highlights of sri lanka
+    - where to go in sri lanka
+    - best sights
+
+- intent: ask_sigiriya
+  examples: |
+    - tell me about sigiriya
+    - what is sigiriya
+    - sigiriya rock fortress
+    - how to visit sigiriya
+    - is sigiriya worth visiting
+    - sigiriya entrance fee
+    - how long does sigiriya take
+    - sigiriya tips
+    - best time to visit sigiriya
+    - sigiriya climb
+    - lion rock sri lanka
+    - ancient rock fortress
+    - unesco site sri lanka
+
+- intent: ask_ella
+  examples: |
+    - tell me about ella
+    - what to do in ella
+    - is ella worth visiting
+    - nine arch bridge
+    - ella rock hike
+    - little adams peak
+    - hiking in ella
+    - ella train journey
+    - how to get to ella
+    - ella hotels
+    - ella travel tips
+    - tea plantations ella
+    - ella highlands
+    - ella viewpoint
+
+- intent: ask_yala
+  examples: |
+    - tell me about yala national park
+    - yala safari
+    - leopard safari sri lanka
+    - how to visit yala
+    - wildlife safari sri lanka
+    - yala jeep safari
+    - best national park in sri lanka
+    - leopard sighting
+    - elephant in yala
+    - yala opening times
+    - yala tips
+    - when to visit yala
+    - yala entrance fee
+    - yala accommodation
+
+- intent: ask_mirissa
+  examples: |
+    - tell me about mirissa
+    - whale watching mirissa
+    - mirissa beach
+    - blue whale watching
+    - how to visit mirissa
+    - mirissa surf
+    - coconut tree hill
+    - mirissa restaurants
+    - things to do in mirissa
+    - is mirissa good
+    - mirissa nightlife
+    - mirissa tips
+
+- intent: ask_kandy
+  examples: |
+    - tell me about kandy
+    - things to do in kandy
+    - temple of the tooth
+    - kandy temple
+    - peradeniya gardens
+    - kandyan dance show
+    - kandy lake
+    - how to get to kandy
+    - kandy highlights
+    - kandy tips
+    - royal city sri lanka
+    - cultural capital sri lanka
+
+- intent: ask_galle
+  examples: |
+    - tell me about galle
+    - galle fort
+    - things to do in galle
+    - galle fort tips
+    - how to visit galle fort
+    - dutch colonial sri lanka
+    - galle lighthouse
+    - galle restaurants
+    - galle hotels
+    - galle shopping
+    - is galle fort worth visiting
+    - unawatuna beach near galle
+
+- intent: ask_nuwara_eliya
+  examples: |
+    - tell me about nuwara eliya
+    - tea country sri lanka
+    - tea estate tour
+    - tea factory visit
+    - nuwara eliya weather
+    - little england sri lanka
+    - highland town sri lanka
+    - tea plantation tour
+    - gregory lake
+    - pedro tea estate
+    - how cold is nuwara eliya
+    - nuwara eliya tips
+
+- intent: ask_arugam_bay
+  examples: |
+    - tell me about arugam bay
+    - surfing in sri lanka
+    - arugam bay surf
+    - best surf spot sri lanka
+    - east coast surfing
+    - arugam bay tips
+    - is arugam bay worth visiting
+    - when to visit arugam bay
+    - surf lessons sri lanka
+
+- intent: ask_trincomalee
+  examples: |
+    - tell me about trincomalee
+    - trincomalee beach
+    - pigeon island
+    - diving in sri lanka
+    - snorkelling sri lanka
+    - trincomalee whale watching
+    - nilaveli beach
+    - east coast beach
+    - trincomalee tips
+    - best diving spot sri lanka
+
+- intent: ask_wildlife
+  examples: |
+    - wildlife in sri lanka
+    - best national parks
+    - where to see elephants
+    - elephant watching
+    - leopard safari
+    - best safari in sri lanka
+    - birds in sri lanka
+    - where to see leopards
+    - minneriya elephant gathering
+    - udawalawe elephants
+    - wilpattu national park
+    - wildlife tour
+    - animals in sri lanka
+    - marine wildlife
+    - sea turtle sri lanka
+
+- intent: ask_surfing
+  examples: |
+    - where can i surf in sri lanka
+    - best surf spots
+    - surfing for beginners
+    - learn to surf sri lanka
+    - surf lessons
+    - is the surfing good
+    - weligama surfing
+    - surfboard hire
+    - surf camps sri lanka
+    - when is surfing season
+
+- intent: ask_whale_watching
+  examples: |
+    - whale watching in sri lanka
+    - where to see blue whales
+    - blue whale tour
+    - dolphin watching
+    - whale watching season
+    - how to see whales in sri lanka
+    - whale watching price
+    - sperm whale
+    - whale watching mirissa
+    - whale watching trincomalee
+    - best whale watching
+
+- intent: ask_transport
+  examples: |
+    - how to get around sri lanka
+    - transport in sri lanka
+    - how to travel between cities
+    - best way to travel
+    - hire a driver
+    - tuk tuk sri lanka
+    - bus in sri lanka
+    - getting around tips
+    - private driver cost
+    - car hire sri lanka
+    - is it easy to get around
+    - transport options
+    - road trip sri lanka
+
+- intent: ask_train_journey
+  examples: |
+    - train journey sri lanka
+    - train from kandy to ella
+    - scenic train route
+    - hill country train
+    - train tickets sri lanka
+    - how to book train
+    - best train journey
+    - train through tea country
+    - colombo to kandy train
+    - train observation car
+    - is the train comfortable
+    - train tips sri lanka
+
+- intent: ask_airport_to_colombo
+  examples: |
+    - how to get from airport to colombo
+    - airport transfer
+    - taxi from airport
+    - colombo airport
+    - bandaranaike airport
+    - how far is airport from colombo
+    - transport from airport
+    - how to get into the city
+    - airport to hotel
+    - airport bus
+    - how expensive is taxi from airport
+    - official taxi airport
+
+- intent: ask_food
+  examples: |
+    - what food should i try in sri lanka
+    - sri lankan cuisine
+    - best dishes to eat
+    - what to eat
+    - local food
+    - street food sri lanka
+    - sri lankan restaurants
+    - vegetarian food sri lanka
+    - is the food spicy
+    - famous sri lankan food
+    - hoppers
+    - rice and curry
+    - kottu roti
+    - seafood sri lanka
+    - must try food
+
+- intent: ask_budget
+  examples: |
+    - how much does it cost to travel sri lanka
+    - budget travel sri lanka
+    - how expensive is sri lanka
+    - what is the daily budget
+    - is sri lanka cheap
+    - cost of living for tourists
+    - budget tips
+    - how much money do i need
+    - cheap travel sri lanka
+    - backpacker budget
+    - mid range travel budget
+    - how much to spend per day
+
+- intent: ask_luxury
+  examples: |
+    - luxury travel sri lanka
+    - best luxury hotels
+    - 5 star hotels
+    - luxury resorts
+    - honeymoon hotels
+    - boutique hotels
+    - most expensive hotels
+    - aman galle
+    - luxury safari lodge
+    - high end travel
+    - splurge in sri lanka
+    - best hotels in sri lanka
+
+- intent: ask_safety
+  examples: |
+    - is sri lanka safe
+    - is it safe to travel to sri lanka
+    - safety in sri lanka
+    - is it safe for solo travellers
+    - is sri lanka safe for women
+    - crime in sri lanka
+    - solo female travel
+    - travel warnings
+    - is it safe to walk at night
+    - pickpocketing sri lanka
+    - health risks sri lanka
+    - is the water safe
+    - is it safe now
+
+- intent: ask_currency
+  examples: |
+    - what currency does sri lanka use
+    - sri lankan rupee
+    - exchange rate
+    - where to exchange money
+    - can i use card in sri lanka
+    - atm in sri lanka
+    - can i use dollars
+    - money tips sri lanka
+    - tipping in sri lanka
+    - how to pay
+    - credit card accepted
+
+- intent: ask_language
+  examples: |
+    - what language is spoken in sri lanka
+    - do people speak english
+    - is english widely spoken
+    - sinhala language
+    - do i need to learn sinhala
+    - language barrier
+    - useful phrases
+    - how to say hello
+    - local greetings
+    - sinhala words
+
+- intent: ask_culture_tips
+  examples: |
+    - culture tips for sri lanka
+    - what to know before visiting
+    - cultural etiquette
+    - dress code for temples
+    - what not to do in sri lanka
+    - temple rules
+    - religious customs
+    - respect local culture
+    - things to avoid
+    - customs in sri lanka
+    - how to dress
+    - buddhist culture
+
+- intent: ask_packing
+  examples: |
+    - what to pack for sri lanka
+    - packing list sri lanka
+    - what clothes to bring
+    - what to wear
+    - what to pack
+    - do i need sunscreen
+    - travel essentials
+    - plug type in sri lanka
+    - what adapter do i need
+    - what shoes to bring
+    - packing tips
+    - should i bring mosquito repellent
+    - what medication to bring
+
+- intent: ask_family_travel
+  examples: |
+    - travelling with kids in sri lanka
+    - family holiday sri lanka
+    - sri lanka with children
+    - is it good for families
+    - best activities for kids
+    - family friendly hotels
+    - elephant orphanage
+    - things to do with children
+    - age for safari
+    - baby travel sri lanka
+    - toddler friendly
+
+- intent: ask_honeymoon
+  examples: |
+    - sri lanka for honeymoon
+    - honeymoon in sri lanka
+    - romantic destinations
+    - most romantic places
+    - honeymoon packages
+    - romantic hotels
+    - best honeymoon spots
+    - couples travel sri lanka
+    - romantic experiences
+    - anniversary trip
+
+- intent: ask_adventure
+  examples: |
+    - adventure activities in sri lanka
+    - extreme sports
+    - white water rafting
+    - rock climbing
+    - hiking trails
+    - bungee jumping
+    - adventure tourism
+    - kitulgala rafting
+    - hot air balloon
+    - helicopter tour
+    - adventure holiday
+    - thrill seeking
+    - outdoor activities
+
+- intent: ask_booking
+  examples: |
+    - how do i book
+    - how to make a booking
+    - book a tour
+    - reservation
+    - how to pay
+    - payment options
+    - is online booking available
+    - can i book online
+    - booking process
+    - how does booking work
+    - cancellation policy
+
+- intent: ask_packages
+  examples: |
+    - what packages do you offer
+    - tour packages
+    - travel packages
+    - package deals
+    - all inclusive
+    - package prices
+    - group tours
+    - private tours
+    - what trips are available
+    - tour options
+
+- intent: ask_ai_planner
+  examples: |
+    - tell me about the ai planner
+    - how does the ai planner work
+    - generate an itinerary
+    - can you create an itinerary for me
+    - personalised itinerary
+    - custom trip plan
+    - ai trip planning
+    - use the planner
+    - build my trip
+    - create my itinerary
+
+- intent: ask_contact
+  examples: |
+    - how do i contact you
+    - contact details
+    - what is your phone number
+    - email address
+    - whatsapp number
+    - customer service
+    - talk to a human
+    - speak to someone
+    - get in touch
+    - support
+
+- intent: out_of_scope
+  examples: |
+    - what is the weather in london
+    - flights to maldives
+    - hotels in bali
+    - best beaches in thailand
+    - visa for india
+    - tell me a joke
+    - what time is it
+    - who is the president
+    - stock market
+    - what is machine learning
+    - recipe for curry
+    - order food
+    - book a flight
+
+- intent: nlu_fallback
+  examples: |
+    - asdfghjkl
+    - zzzzz
+    - ???
+    - i dont know
+    - hmm
+    - blah blah blah

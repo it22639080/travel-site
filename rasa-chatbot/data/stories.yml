@@ -1,0 +1,196 @@
+# ============================================================
+# CEYLON TOURS — Rasa Stories
+# rasa-chatbot/data/stories.yml
+# Conversation flows — teaches the bot how to handle multi-turn chats
+# ============================================================
+
+version: "3.1"
+
+stories:
+
+# ── Basic greetings ──────────────────────────────────────────
+- story: greet and explore
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_destinations
+    - action: utter_ask_best_beaches
+
+- story: greet and ask beaches
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_best_beaches
+    - action: utter_ask_best_beaches
+
+- story: greet then goodbye
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: goodbye
+    - action: utter_goodbye
+
+# ── Planning flows ────────────────────────────────────────────
+- story: planning - ask time then days
+  steps:
+    - intent: ask_best_time_to_visit
+    - action: utter_ask_best_time
+    - intent: ask_how_many_days
+    - action: utter_ask_how_many_days
+    - intent: ask_transport
+    - action: utter_ask_transport
+
+- story: planning - how long then visa
+  steps:
+    - intent: ask_how_many_days
+    - action: utter_ask_how_many_days
+    - intent: ask_visa_requirements
+    - action: utter_ask_visa
+    - intent: ask_budget
+    - action: utter_ask_budget
+
+- story: planning full trip
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_best_time_to_visit
+    - action: utter_ask_best_time
+    - intent: ask_how_many_days
+    - action: utter_ask_how_many_days
+    - intent: ask_budget
+    - action: utter_ask_budget
+    - intent: ask_packages
+    - action: utter_ask_packages
+    - intent: ask_booking
+    - action: utter_ask_booking
+
+# ── Destination discovery flows ──────────────────────────────
+- story: beach interest flow
+  steps:
+    - intent: ask_best_beaches
+    - action: utter_ask_best_beaches
+    - intent: ask_mirissa
+    - action: utter_ask_mirissa
+    - intent: ask_whale_watching
+    - action: utter_ask_whale_watching
+
+- story: culture trip flow
+  steps:
+    - intent: ask_sigiriya
+    - action: utter_ask_sigiriya
+    - intent: ask_kandy
+    - action: utter_ask_kandy
+    - intent: ask_galle
+    - action: utter_ask_galle
+
+- story: adventure flow
+  steps:
+    - intent: ask_adventure
+    - action: utter_ask_adventure
+    - intent: ask_surfing
+    - action: utter_ask_surfing
+    - intent: ask_arugam_bay
+    - action: utter_ask_arugam_bay
+
+- story: wildlife safari flow
+  steps:
+    - intent: ask_wildlife
+    - action: utter_ask_wildlife
+    - intent: ask_yala
+    - action: utter_ask_yala
+    - intent: ask_best_time_to_visit
+    - action: utter_ask_best_time
+
+- story: highlands flow
+  steps:
+    - intent: ask_ella
+    - action: utter_ask_ella
+    - intent: ask_train_journey
+    - action: utter_ask_train
+    - intent: ask_nuwara_eliya
+    - action: utter_ask_nuwara_eliya
+
+# ── Practical info flows ─────────────────────────────────────
+- story: practical info - visa and budget
+  steps:
+    - intent: ask_visa_requirements
+    - action: utter_ask_visa
+    - intent: ask_currency
+    - action: utter_ask_currency
+    - intent: ask_budget
+    - action: utter_ask_budget
+
+- story: practical info - transport
+  steps:
+    - intent: ask_transport
+    - action: utter_ask_transport
+    - intent: ask_train_journey
+    - action: utter_ask_train
+    - intent: ask_airport_to_colombo
+    - action: utter_ask_airport_colombo
+
+- story: safety and culture
+  steps:
+    - intent: ask_safety
+    - action: utter_ask_safety
+    - intent: ask_culture_tips
+    - action: utter_ask_culture
+    - intent: ask_packing
+    - action: utter_ask_packing
+
+# ── Family / honeymoon flows ─────────────────────────────────
+- story: family trip planning
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_family_travel
+    - action: utter_ask_family
+    - intent: ask_how_many_days
+    - action: utter_ask_how_many_days
+    - intent: ask_packages
+    - action: utter_ask_packages
+    - intent: ask_booking
+    - action: utter_ask_booking
+
+- story: honeymoon planning
+  steps:
+    - intent: ask_honeymoon
+    - action: utter_ask_honeymoon
+    - intent: ask_best_beaches
+    - action: utter_ask_best_beaches
+    - intent: ask_luxury
+    - action: utter_ask_luxury
+    - intent: ask_booking
+    - action: utter_ask_booking
+
+# ── Booking / conversion flows ────────────────────────────────
+- story: browse then book
+  steps:
+    - intent: ask_packages
+    - action: utter_ask_packages
+    - intent: ask_ai_planner
+    - action: utter_ask_ai_planner
+    - intent: ask_booking
+    - action: utter_ask_booking
+
+- story: direct booking inquiry
+  steps:
+    - intent: ask_booking
+    - action: utter_ask_booking
+    - intent: ask_contact
+    - action: utter_ask_contact
+
+# ── Fallback handling ────────────────────────────────────────
+- story: out of scope then redirect
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+    - intent: ask_best_beaches
+    - action: utter_ask_best_beaches
+
+- story: fallback then help
+  steps:
+    - intent: nlu_fallback
+    - action: utter_fallback
+    - intent: greet
+    - action: utter_greet

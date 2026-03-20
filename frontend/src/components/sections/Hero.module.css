@@ -1,0 +1,26 @@
+/* Hero.module.css — not needed, all styles are inline in Hero.jsx */
+/* This file is kept for any overrides you want to add */
+
+/* Pulse animation for location dot */
+@keyframes dotPulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.3; transform: scale(0.6); }
+}
+
+/* Ken Burns slow zoom */
+@keyframes kenBurns {
+  from { transform: scale(1.0) translate(0,0); }
+  to   { transform: scale(1.08) translate(-1%, 0.5%); }
+}
+
+/* Scroll bobbing line */
+@keyframes scrollBob {
+  0%,100% { transform: scaleY(1);   opacity: 1; }
+  80%      { transform: scaleY(0.4); opacity: 0; }
+}
+
+/* Shimmer text effect */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}

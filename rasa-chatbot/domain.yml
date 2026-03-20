@@ -1,0 +1,853 @@
+# ============================================================
+# CEYLON TOURS — Rasa Domain
+# rasa-chatbot/domain.yml
+# Defines all intents, entities, slots, responses and actions
+# ============================================================
+
+version: "3.1"
+
+# ── Intents ────────────────────────────────────────────────────
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - ask_best_beaches
+  - ask_best_time_to_visit
+  - ask_how_many_days
+  - ask_visa_requirements
+  - ask_weather
+  - ask_destinations
+  - ask_sigiriya
+  - ask_ella
+  - ask_yala
+  - ask_mirissa
+  - ask_kandy
+  - ask_galle
+  - ask_nuwara_eliya
+  - ask_arugam_bay
+  - ask_trincomalee
+  - ask_wildlife
+  - ask_surfing
+  - ask_whale_watching
+  - ask_transport
+  - ask_train_journey
+  - ask_airport_to_colombo
+  - ask_food
+  - ask_budget
+  - ask_luxury
+  - ask_safety
+  - ask_currency
+  - ask_language
+  - ask_culture_tips
+  - ask_packing
+  - ask_family_travel
+  - ask_honeymoon
+  - ask_adventure
+  - ask_booking
+  - ask_packages
+  - ask_ai_planner
+  - ask_contact
+  - out_of_scope
+  - nlu_fallback
+
+# ── Entities ──────────────────────────────────────────────────
+entities:
+  - destination
+  - month
+  - budget_range
+
+# ── Slots ─────────────────────────────────────────────────────
+slots:
+  destination:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: destination
+  month:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: month
+
+# ── Responses ─────────────────────────────────────────────────
+responses:
+
+  utter_greet:
+    - text: "Ayubowan! 🙏 Welcome to CeylonTours! I'm Maya, your Sri Lanka travel expert. I can help you with destinations, best time to visit, transport, visa info, packing tips and more. What would you like to know?"
+    - text: "Hello and welcome! 🌴 I'm Maya from CeylonTours. Ask me anything about planning your Sri Lanka adventure — beaches, wildlife, culture, food, transport — I'm here to help!"
+
+  utter_goodbye:
+    - text: "Thank you for chatting with CeylonTours! 🌴 We hope to see you in Sri Lanka soon. Have a wonderful journey! Ayubowan!"
+    - text: "Goodbye! 🙏 Feel free to come back any time you have questions about Sri Lanka. We can't wait to welcome you to the Pearl of the Indian Ocean!"
+
+  utter_affirm:
+    - text: "Great! What else would you like to know about Sri Lanka? 😊"
+
+  utter_ask_best_beaches:
+    - text: |
+        🏖️ **Sri Lanka's Best Beaches:**
+
+        **South Coast (Nov–Apr):**
+        • **Mirissa** — perfect crescent bay, whale watching, great surf
+        • **Unawatuna** — calm waters, great for swimming and snorkelling
+        • **Tangalle** — wild and secluded, stunning sunsets
+        • **Hikkaduwa** — coral reef, sea turtles, lively beach bars
+
+        **East Coast (Apr–Sep):**
+        • **Arugam Bay** — world-class surfing, laid-back vibe
+        • **Trincomalee / Nilaveli** — crystal-clear water, pristine coral
+        • **Pigeon Island** — top snorkelling spot in Sri Lanka
+
+        The east and west coasts have opposite seasons — so Sri Lanka has great beaches year-round! Which style of beach are you looking for?
+
+  utter_ask_best_time:
+    - text: |
+        🌤️ **Best Time to Visit Sri Lanka:**
+
+        Sri Lanka has two main seasons based on monsoons:
+
+        **December – April (peak season):**
+        ✅ South & west coasts (Mirissa, Galle, Colombo)
+        ✅ Cultural triangle (Sigiriya, Kandy, Dambulla)
+        ✅ Hill country (Ella, Nuwara Eliya)
+
+        **May – September:**
+        ✅ East coast (Trincomalee, Arugam Bay)
+        ✅ Yala National Park (best leopard sightings Feb–Jul)
+
+        **The sweet spot:** January to March is the absolute best — everything is accessible and the weather is glorious.
+
+        When are you planning to travel?
+
+  utter_ask_how_many_days:
+    - text: |
+        📅 **How Long Do You Need in Sri Lanka?**
+
+        It depends on what you want to see:
+
+        **7 days — Classic highlights:**
+        Colombo → Sigiriya → Kandy → Ella → South Coast
+
+        **10 days — More relaxed pace:**
+        Add Galle Fort, whale watching in Mirissa, Yala safari
+
+        **14+ days — Full experience:**
+        Everything above + East coast, Nuwara Eliya tea country, Wilpattu
+
+        Most first-time visitors do **8–10 days** and love it. Sri Lanka is compact — you can cover a lot without feeling rushed.
+
+        How many days are you considering?
+
+  utter_ask_visa:
+    - text: |
+        🛂 **Sri Lanka Visa Information:**
+
+        Most nationalities need an **Electronic Travel Authorisation (ETA)**:
+
+        ✅ Apply online at **eta.gov.lk**
+        ✅ Costs approximately **$35–50 USD**
+        ✅ Single entry, valid 30 days (extendable to 90)
+        ✅ Usually approved within 24 hours
+        ✅ Citizens of some countries get free visas (check the list)
+
+        **Apply at:** https://eta.gov.lk
+
+        💡 Apply at least 3 days before travel. Most people get approved instantly.
+
+        Where are you travelling from?
+
+  utter_ask_weather:
+    - text: |
+        🌦️ **Sri Lanka Weather:**
+
+        Sri Lanka is tropical year-round — warm and sunny with temperatures of **26–32°C (79–90°F)**.
+
+        **Two monsoon seasons:**
+        • **May–Sep:** Southwest monsoon (affects south & west coast, but east is sunny!)
+        • **Oct–Nov:** Northeast monsoon (affects east & north)
+
+        **Highlands (Ella, Nuwara Eliya):** Cooler at 15–20°C — bring a light jacket!
+
+        The good news is that Sri Lanka is large enough that when it rains on one side, the other side is usually sunny.
+
+        Which destinations are you planning to visit?
+
+  utter_ask_sigiriya:
+    - text: |
+        🏰 **Sigiriya — The Eighth Wonder of the World**
+
+        Sigiriya is Sri Lanka's most spectacular sight — a massive 200-metre rock fortress built by King Kashyapa in the 5th century AD.
+
+        **What to expect:**
+        • 1,200 steps to the summit
+        • Ancient frescoes of celestial maidens halfway up
+        • Mirror Wall with centuries-old poetry
+        • Breathtaking 360° views from the top
+        • Beautifully landscaped water gardens at the base
+
+        **Tips:**
+        ✅ Go at opening time (7am) to beat crowds and heat
+        ✅ Wear comfortable shoes and bring water
+        ✅ Entrance fee ~$30 USD
+        ✅ Takes about 3–4 hours for the full experience
+
+        **UNESCO World Heritage Site since 1982.**
+
+        Would you like to know about nearby attractions like Dambulla Cave Temple?
+
+  utter_ask_ella:
+    - text: |
+        🌿 **Ella — Sri Lanka's Most Scenic Village**
+
+        Ella sits at 1,000m in the misty highlands, surrounded by tea plantations and mountain peaks.
+
+        **Must-do in Ella:**
+        • **Nine Arch Bridge** — iconic colonial viaduct, best at 9am or 2:30pm when the train crosses
+        • **Little Adam's Peak** — easy 2-hour hike with stunning views
+        • **Ella Rock** — harder 3-hour hike, incredible panoramas
+        • **Ravana Falls** — beautiful waterfall 6km from town
+        • **Tea factory visit** — see how Ceylon tea is made
+
+        **The train journey from Kandy to Ella** is regularly voted one of the most beautiful rail routes in the world. Book tickets in advance at the station or online!
+
+        How long are you spending in Ella?
+
+  utter_ask_yala:
+    - text: |
+        🐆 **Yala National Park — Leopard Capital of the World**
+
+        Yala has the highest density of wild leopards on the planet!
+
+        **Wildlife you'll see:**
+        • 🐆 Leopards (very high sighting rate)
+        • 🐘 Elephants (herds at watering holes)
+        • 🐊 Mugger crocodiles
+        • 🐻 Sloth bears
+        • 🦅 215+ bird species
+
+        **Best time:** February–July for leopard sightings
+        **Safari timing:** Dawn (5:30am) and dusk (3pm) for best wildlife activity
+        **Duration:** Half-day or full-day jeep safaris
+
+        **Tips:**
+        ✅ Book a jeep + naturalist guide in advance
+        ✅ Stay in a lodge just outside the park gates
+        ✅ Morning safaris are best — quieter and cooler
+
+        Would you like recommendations for where to stay near Yala?
+
+  utter_ask_mirissa:
+    - text: |
+        🐋 **Mirissa — Beaches & Whale Watching**
+
+        Mirissa is Sri Lanka's most celebrated beach town and one of the best places on Earth to see blue whales!
+
+        **Blue whale watching:**
+        • Season: November–April
+        • Boats depart at 6–7am
+        • Blue whales, sperm whales, spinner dolphins regularly spotted
+        • Success rate is very high (85%+)
+
+        **Beach life:**
+        • Perfect crescent bay with calm, swimmable water
+        • Coconut Tree Hill for spectacular sunsets
+        • Surfing lessons available
+        • Fresh seafood grilled on the beach
+
+        **Nightlife:** Beachside bars and bonfires in the evenings
+
+        Mirissa is best visited Nov–April. Would you like to know about other south coast beaches?
+
+  utter_ask_kandy:
+    - text: |
+        ⛩️ **Kandy — Sri Lanka's Cultural Heart**
+
+        Kandy is the last royal capital of the ancient Sinhalese kings, set in forested mountains around a beautiful lake.
+
+        **Top experiences:**
+        • **Temple of the Tooth Relic** — most sacred Buddhist site in Sri Lanka (UNESCO Heritage)
+        • **Peradeniya Botanical Gardens** — 147 acres, one of Asia's finest
+        • **Kandyan Dance Show** — spectacular traditional performance (evening)
+        • **Kandy Lake** — peaceful walk, beautiful at sunset
+        • **Gem Museum** — Sri Lanka is famous for sapphires and rubies
+
+        **The Esala Perahera festival** (July/August) is one of Asia's greatest pageants — elephants, dancers and drummers parade through the city for 10 nights.
+
+        How long are you staying in Kandy?
+
+  utter_ask_galle:
+    - text: |
+        🏛️ **Galle Fort — Colonial Gem by the Sea**
+
+        Galle Fort is one of the best-preserved colonial fortresses in Asia — a living, walled city built by the Dutch in 1663.
+
+        **What to explore:**
+        • Walk the ramparts at sunset — ocean on three sides
+        • Dutch Reformed Church (1755) — still holding services
+        • Cobblestone streets lined with galleries and boutiques
+        • Some of Sri Lanka's finest restaurants and cafes
+        • The famous lighthouse at the fort's southern tip
+
+        **Shopping:** Unique handcrafted jewellery, batik, antiques
+
+        **Just outside:** Unawatuna Beach (3km), Jungle Beach, Snorkelling reefs
+
+        Galle Fort is a UNESCO World Heritage Site. Easy day trip from Mirissa or Colombo.
+
+  utter_ask_nuwara_eliya:
+    - text: |
+        🍵 **Nuwara Eliya — Little England in the Highlands**
+
+        At 1,868 metres, Nuwara Eliya is the highest city in Sri Lanka — cool, misty and surrounded by endless green tea estates.
+
+        **Why visit:**
+        • Tea factory tours at Pedro and Mackwoods estates (with free tasting!)
+        • Gregory Lake — boating and lakeside walks
+        • Strawberry farms you can pick from
+        • Hakgala Botanical Gardens
+        • Beautiful colonial architecture — Tudor houses, golf club, racing track
+
+        **Temperature:** 10–20°C — bring warm clothes!
+
+        **The train from Ella to Nuwara Eliya** passes through stunning cloud forest and tea country — one of the world's most beautiful rail journeys.
+
+        Are you a tea lover? I can recommend the best tea estate experiences!
+
+  utter_ask_arugam_bay:
+    - text: |
+        🏄 **Arugam Bay — Asia's Surf Capital**
+
+        Located on the wild east coast, Arugam Bay is Sri Lanka's premier surf destination and one of Asia's top 10 surf spots.
+
+        **Surfing:**
+        • Main break: long, perfect right-hand waves
+        • Best season: April–October
+        • Beginner lessons at Pottuvil Point
+        • Multiple breaks for all levels
+
+        **Beyond surfing:**
+        • Lagoon boat tours (amazing bird life)
+        • Kumana National Park safaris (leopards!)
+        • Yoga retreats and wellness
+        • Incredible fresh seafood beach restaurants
+        • Very laid-back, traveller-friendly vibe
+
+        Arugam Bay is best April–September when the east coast is sunny. Perfect if you're visiting the opposite time to the south coast!
+
+  utter_ask_trincomalee:
+    - text: |
+        🤿 **Trincomalee — Sri Lanka's Diving Paradise**
+
+        Trincomalee on the east coast has some of the most pristine, uncrowded beaches in Asia and world-class marine life.
+
+        **Why divers love it:**
+        • **Pigeon Island National Park** — one of Sri Lanka's two marine parks
+        • Blacktip reef sharks, hawksbill turtles, moray eels
+        • Coral visibility: 20–30 metres on calm days
+        • Whale sharks spotted regularly
+
+        **Whale watching:** May–August — blue whales visit regularly
+
+        **Fort Frederick:** Built in 1623, still stands above the harbour
+
+        **Best time:** April–September
+
+        Trincomalee is much quieter than the south coast — great for travellers who want to avoid crowds!
+
+  utter_ask_wildlife:
+    - text: |
+        🦁 **Sri Lanka Wildlife Guide:**
+
+        Sri Lanka is one of Asia's best wildlife destinations packed into a tiny island!
+
+        **Best parks:**
+        • **Yala** — leopards (highest density in world), elephants, bears
+        • **Wilpattu** — leopards in dense jungle, much less crowded than Yala
+        • **Udawalawe** — herds of elephants (guaranteed sightings)
+        • **Minneriya** — famous elephant gathering (Jul–Sep, 200+ elephants!)
+        • **Bundala** — flamingos, migratory birds, crocodiles
+        • **Kumana** — leopards + incredible bird life
+
+        **Marine wildlife:**
+        • Blue whales and sperm whales off Mirissa (Nov–Apr)
+        • Whale sharks at Trincomalee
+        • Sea turtles at almost every beach
+
+        Which wildlife are you most excited to see?
+
+  utter_ask_surfing:
+    - text: |
+        🏄 **Surfing in Sri Lanka:**
+
+        Sri Lanka has excellent surf on both coasts, with waves suited to all levels!
+
+        **East Coast (Apr–Oct):**
+        • **Arugam Bay** — world-famous point break, Asia's top 10 surf spots
+        • **Pottuvil Point** — gentler waves for beginners
+        • **Whiskey Point** — less crowded, good beginner break
+
+        **South Coast (Nov–Mar):**
+        • **Weligama** — Sri Lanka's best beginner beach, very consistent
+        • **Midigama** — reef breaks for experienced surfers
+        • **Mirissa** — fun waves with whale watching as a backup!
+        • **Hikkaduwa** — reef break, lively beach town
+
+        Most surf schools charge $20–30 per 2-hour lesson. You can rent boards for $5–10/day.
+
+        What level surfer are you?
+
+  utter_ask_whale_watching:
+    - text: |
+        🐋 **Whale Watching in Sri Lanka:**
+
+        Sri Lanka is one of the world's best places to see blue whales — the largest animals ever to have lived!
+
+        **Best spots:**
+        • **Mirissa** (south coast) — November to April
+        • **Trincomalee** (east coast) — May to September
+
+        **What you'll see:**
+        • Blue whales (the world's largest animal!)
+        • Sperm whales
+        • Spinner dolphins (hundreds at once)
+        • Occasionally whale sharks and orcas
+
+        **How it works:**
+        • Boats depart at 6–7am, back by noon
+        • Tours cost $25–40 per person
+        • Success rate at Mirissa is around 85%
+        • Morning is calmer — less sea sickness!
+
+        Book through a reputable operator — avoid boats that chase or crowd the whales.
+
+  utter_ask_transport:
+    - text: |
+        🚗 **Getting Around Sri Lanka:**
+
+        **By train 🚂** (Most scenic!)
+        • Colombo–Kandy–Ella: iconic mountain railway
+        • Colombo–Galle: coastal express along the ocean
+        • Book 2nd class "observation saloon" tickets in advance
+
+        **By private driver 🚙**
+        • Most popular option for tourists
+        • ~$50–80/day for car + driver (split between group)
+        • Flexible — stop anywhere, personal service
+        • Book through your hotel or a reputable agency
+
+        **By tuk-tuk 🛺**
+        • Great for short trips within a town
+        • Always agree the price before getting in ($1–5 for short trips)
+        • Fun but slow for long distances
+
+        **By bus 🚌**
+        • Cheapest option — a few cents per journey
+        • Air-conditioned express buses between major cities
+        • Can be crowded but locals use them daily
+
+        What's your rough itinerary? I can give more specific transport advice!
+
+  utter_ask_train:
+    - text: |
+        🚂 **The Sri Lanka Train Experience:**
+
+        The train from Kandy to Ella through the hill country is regularly voted one of the **most beautiful train journeys in the world.**
+
+        **What makes it special:**
+        • Passes through lush tea plantations
+        • Views of mountains, waterfalls and valleys
+        • Train crosses dramatic viaducts over jungle gorges
+        • Locals hang out of the doors taking photos!
+
+        **Practical info:**
+        • Journey: 6–7 hours (Kandy to Ella)
+        • **2nd class seats** ($3): reserved, less crowded — book at the station
+        • **3rd class** ($1.50): unreserved, standing-room only — but social!
+        • **Book in advance** (especially Dec–Mar peak season)
+        • Walk between carriages and lean out the door for views
+
+        **Best sections for views:** Hatton to Ella via Nanu Oya
+
+        Would you like tips on other iconic train routes in Sri Lanka?
+
+  utter_ask_airport_colombo:
+    - text: |
+        ✈️ **Getting from the Airport to Colombo:**
+
+        Bandaranaike International Airport (CMB) is in Katunayake, about 35km north of Colombo city centre.
+
+        **Options:**
+        🚕 **Taxi (pre-booked):** ~$15–20, 45–60 mins. Book through official taxi desks at the airport (PickMe or Uber) — avoid touts outside!
+
+        🚌 **Airport Express Bus:** About $1, runs to Colombo Fort. Takes 60–90 mins depending on traffic.
+
+        🚂 **Airport Expressway Train:** ~$1.50 to Colombo Fort. About 40 mins. Departs every 30 mins.
+
+        **Avoid:** Random taxis outside the terminal — they can charge 3x the normal price!
+
+        **Tip:** If your hotel is along the south coast (Galle, Mirissa), you can actually hire a taxi directly from the airport to skip Colombo entirely — takes 2.5–3 hours.
+
+  utter_ask_food:
+    - text: |
+        🍛 **Sri Lankan Food — What to Eat:**
+
+        Sri Lankan cuisine is one of Asia's most underrated food scenes!
+
+        **Must-try dishes:**
+        • **Rice & Curry** — the national meal, always fresh and aromatic
+        • **Hoppers (Appa)** — bowl-shaped crispy pancakes, often with an egg
+        • **String Hoppers** — steamed rice noodle nests, eaten with curry
+        • **Kottu Roti** — stir-fried flatbread with vegetables/egg/chicken — heard all over the street!
+        • **Pol Sambol** — fresh coconut relish, goes with everything
+        • **Fish Ambul Thiyal** — sour fish curry, a southern specialty
+        • **Wood Apple Juice** — unique Sri Lankan fruit drink, try it!
+        • **Ceylon Tea** — the world's finest, try it at a tea estate
+
+        **Budget:** Street food $1–3, local restaurants $3–8, nice restaurants $10–20
+
+        Are you vegetarian? Sri Lankan food is very vegetarian-friendly!
+
+  utter_ask_budget:
+    - text: |
+        💰 **Sri Lanka Budget Guide:**
+
+        **Budget traveller ($40–60/day per person):**
+        • Guesthouses $15–25/night
+        • Street food and local restaurants $5–10/day
+        • Public buses and trains
+        • Self-guided sightseeing
+
+        **Mid-range ($80–150/day per person):**
+        • 3-4 star hotels $40–80/night
+        • Mix of restaurants
+        • Private driver for day trips
+        • Guided activities
+
+        **Luxury ($200+/day per person):**
+        • Boutique villas and 5-star resorts
+        • Fine dining
+        • Private chauffeur throughout
+        • Exclusive wildlife lodges
+
+        **Currency:** Sri Lankan Rupee (LKR). 1 USD ≈ 320 LKR (check current rate).
+
+        What kind of experience are you looking for?
+
+  utter_ask_luxury:
+    - text: |
+        👑 **Luxury Sri Lanka:**
+
+        Sri Lanka has some truly spectacular luxury properties!
+
+        **Top luxury experiences:**
+        • **Aman Galle** — boutique hotel inside Galle Fort
+        • **Wild Coast Tented Lodge** — luxury tents inside Yala National Park
+        • **98 Acres, Ella** — stunning hilltop resort with tea plantation views
+        • **Heritance Tea Factory, Nuwara Eliya** — a converted colonial tea factory
+        • **Amanwella, Tangalle** — barefoot luxury on a private bay
+
+        **Luxury add-ons:**
+        ✅ Private chauffeur-driven vehicle throughout
+        ✅ Private sunrise at Sigiriya (before crowds arrive)
+        ✅ Helicopter transfer from Colombo to Yala
+        ✅ Private whale watching charter
+        ✅ Ayurvedic spa retreats
+
+        Our **Luxury Escape package** covers all of this — shall I tell you more?
+
+  utter_ask_safety:
+    - text: |
+        🛡️ **Is Sri Lanka Safe?**
+
+        Yes — Sri Lanka is generally very safe for tourists! 😊
+
+        **The good news:**
+        ✅ Very low violent crime against tourists
+        ✅ Locals are incredibly warm and welcoming
+        ✅ Solo female travel is common and generally safe
+        ✅ No major political instability currently
+
+        **Normal precautions:**
+        • Keep bags zipped in crowded areas
+        • Agree taxi/tuk-tuk prices before getting in
+        • Use official taxis or apps (PickMe, Uber) — avoid random touts
+        • Don't leave valuables on the beach
+        • Respect religious sites (cover shoulders and knees)
+
+        **Health:**
+        • No major vaccination requirements (check with your doctor)
+        • Drink bottled water
+        • Use mosquito repellent in the evenings
+
+        Sri Lanka is consistently rated one of the friendliest countries in Asia for tourists!
+
+  utter_ask_currency:
+    - text: |
+        💵 **Money in Sri Lanka:**
+
+        **Currency:** Sri Lankan Rupee (LKR)
+        **Rate:** Approx 1 USD = 320 LKR (check current rate before travel)
+
+        **Getting cash:**
+        ✅ ATMs are widely available in cities and tourist areas
+        ✅ Visa and Mastercard accepted at most hotels and larger restaurants
+        ✅ Always carry some cash for small restaurants, tuk-tuks and markets
+
+        **Money tips:**
+        • Exchange at official banks or ATMs — avoid street exchangers
+        • Colombo airport has ATMs after customs (good rate)
+        • Some rural areas are cash-only
+        • Tipping: 10% at restaurants is appreciated but not mandatory
+
+        **Useful apps:** Wise (TransferWise) for good exchange rates when paying by card.
+
+  utter_ask_language:
+    - text: |
+        🗣️ **Language in Sri Lanka:**
+
+        **Official languages:** Sinhala and Tamil
+        **Widely spoken:** English
+
+        **The great news for tourists:**
+        ✅ English is widely spoken in tourist areas, hotels and restaurants
+        ✅ Most signs are in English
+        ✅ No need to learn Sinhala — though locals love it when you try!
+
+        **Useful phrases:**
+        • Hello/Welcome: **Ayubowan** (eye-yu-boh-wan) 🙏
+        • Thank you: **Istuti** (is-too-tee)
+        • Yes: **Ow** / No: **Nehe**
+        • How much?: **Kiyada?**
+        • Good food!: **Rasai!**
+
+        Sri Lankans are very friendly and patient with tourists — don't worry about the language barrier!
+
+  utter_ask_culture:
+    - text: |
+        🏯 **Sri Lanka Culture Tips:**
+
+        Sri Lanka has a rich Buddhist culture with ancient traditions. A few things to know:
+
+        **At temples and religious sites:**
+        🔴 Remove shoes before entering
+        🔴 Cover shoulders and knees (sarongs often provided)
+        🔴 Don't turn your back on a Buddha statue for photos
+        🔴 Don't touch monks (especially if you're female)
+        ✅ Ask before taking photos of people
+
+        **General etiquette:**
+        • Sri Lankans nod the head side-to-side to say "yes" — not "no"!
+        • Use your right hand for giving/receiving things
+        • Bargaining is OK at markets but not in restaurants
+        • Tipping at restaurants (10%) is appreciated
+
+        **Dress code:**
+        • Casual and light clothing for the beach and cities
+        • Carry a light wrap for temple visits
+        • Smart-casual for nicer restaurants
+
+        Sri Lankans are incredibly welcoming — you'll feel at home immediately!
+
+  utter_ask_packing:
+    - text: |
+        🎒 **What to Pack for Sri Lanka:**
+
+        **Clothing:**
+        ✅ Light cotton or linen clothes (it's hot!)
+        ✅ Light rain jacket (monsoon season)
+        ✅ Warm layer for highlands (Ella, Nuwara Eliya get cool)
+        ✅ Swimwear (obviously!)
+        ✅ Comfortable walking shoes
+        ✅ Flip-flops (you'll remove shoes at temples constantly)
+        ✅ 1-2 modest outfits (long trousers/skirt + covered shoulders) for temples
+
+        **Essentials:**
+        ✅ Strong sunscreen (50+ SPF)
+        ✅ Insect repellent (especially for safaris and evenings)
+        ✅ Small padlock (for guesthouse lockers)
+        ✅ Reusable water bottle
+        ✅ Portable charger
+        ✅ Travel adapter (Type D/G plugs used in Sri Lanka)
+        ✅ Small day backpack
+
+        **Leave behind:** Hair dryers and heavy cameras — the heat and humidity are tough on equipment!
+
+  utter_ask_family:
+    - text: |
+        👨‍👩‍👧 **Sri Lanka with Kids:**
+
+        Sri Lanka is a fantastic family destination! Here are the highlights kids love:
+
+        **Wildlife:**
+        • 🐘 **Pinnawala Elephant Orphanage** — orphaned elephants bathing in the river
+        • 🦒 **Dehiwala Zoo, Colombo** — good for young children
+        • 🦁 **Yala Safari** — kids love the jeep adventure
+        • 🐢 **Sea turtle hatcheries** — watch baby turtles be released!
+
+        **Activities:**
+        • Train journey through the hills (kids love it)
+        • Snorkelling at Unawatuna — calm, shallow water
+        • Surfing lessons at Weligama (great for older kids)
+        • Cooking classes — learn to make hoppers and curry!
+
+        **Practicalities:**
+        • Child-friendly hotels widely available
+        • Sri Lankans absolutely love children
+        • Food is easily adapted for kids (just ask for less spice)
+
+        How old are your children? I can tailor recommendations!
+
+  utter_ask_honeymoon:
+    - text: |
+        💑 **Sri Lanka for Honeymoons:**
+
+        Sri Lanka is one of Asia's most romantic honeymoon destinations. Here's why:
+
+        **Romantic experiences:**
+        • 🌅 Sunrise at Sigiriya (just the two of you, before the crowds)
+        • 🚂 Private train journey through the misty highlands
+        • 🐋 Whale watching at dawn from a private charter
+        • 🛁 Ayurvedic couples massage at a luxury hill resort
+        • 🍷 Candlelit dinner on the beach in Galle Fort
+        • 🌊 Sunset from the ramparts of Galle Fort
+
+        **Best romantic hotels:**
+        • Aman Galle (inside Galle Fort)
+        • Amanwella, Tangalle (private bay)
+        • 98 Acres Resort, Ella (hilltop views)
+        • Wild Coast Lodge, Yala (luxury tents in the jungle)
+
+        **Our Honeymoon Paradise package** includes 10 nights at hand-picked boutique properties with romantic surprises. Would you like details?
+
+  utter_ask_adventure:
+    - text: |
+        🧗 **Adventure Activities in Sri Lanka:**
+
+        Sri Lanka packs an incredible amount of adventure into a small island!
+
+        **Water:**
+        • 🏄 Surfing — Arugam Bay (world-class) and Weligama (beginner)
+        • 🤿 Diving & snorkelling — Pigeon Island, Hikkaduwa, Trincomalee
+        • 🚣 White-water rafting — Kitulgala (Grade 3–4 rapids)
+        • 🐋 Whale & dolphin watching — Mirissa, Trincomalee
+        • 🚤 Deep sea fishing — off the south coast
+
+        **Land:**
+        • 🥾 Hiking — Ella Rock, Adam's Peak, Knuckles Range
+        • 🚵 Mountain biking — through tea estates and villages
+        • 🧗 Rock climbing — Sigiriya and Pidurangala
+        • 🐆 Jeep safaris — Yala, Wilpattu, Minneriya
+
+        **Air:**
+        • 🪂 Hot air ballooning over Dambulla (incredible!)
+        • 🚁 Helicopter tours over the highlands
+
+        What kind of adventure are you most interested in?
+
+  utter_ask_booking:
+    - text: |
+        📅 **How to Book with CeylonTours:**
+
+        Booking with us is simple:
+
+        1. **Browse our packages** — go to the Packages page to see our curated tours
+        2. **Use the AI Planner** — tell us your dates, budget and interests, get a personalised itinerary instantly
+        3. **Select your package** — choose from Budget, Standard or Luxury options
+        4. **Fill in your details** — travellers, dates, special requests
+        5. **Secure payment** — pay by card through our secure checkout
+        6. **Confirmation email** — receive your full itinerary and booking details
+
+        **Why book with us:**
+        ✅ AI-personalised itineraries
+        ✅ Local expertise — we're based in Sri Lanka
+        ✅ 4.9 ★ rating from 12,400+ travellers
+        ✅ 24/7 support before and during your trip
+        ✅ Free cancellation (check package terms)
+
+        Would you like to start planning your trip?
+
+  utter_ask_packages:
+    - text: |
+        📦 **Our Tour Packages:**
+
+        We offer curated packages for every type of traveller:
+
+        🌿 **Classic Sri Lanka** (7 days, from $799/person)
+        Sigiriya · Kandy · Ella · Mirissa — the essential highlights
+
+        🦁 **Beach & Wildlife** (10 days, from $1,499/person)
+        Yala safari · Mirissa whale watching · Trincomalee diving
+
+        🏛️ **Cultural Heritage** (8 days, from $1,199/person)
+        Follow Sri Lanka's UNESCO trail — ancient cities and sacred temples
+
+        👑 **Luxury Escape** (12 days, from $3,499/person)
+        5-star resorts, private transfers, exclusive experiences
+
+        🧗 **Adventure Seeker** (9 days, from $1,299/person)
+        Surfing · Rafting · Hiking · Diving — for the thrill-seekers
+
+        💑 **Honeymoon Paradise** (10 nights, from $2,899/couple)
+        Boutique villas, romantic dinners, sunrise experiences
+
+        All packages include hotels, transfers and an English-speaking guide. Want more details on any of these?
+
+  utter_ask_ai_planner:
+    - text: |
+        ✨ **Our AI Trip Planner:**
+
+        Our AI Planner creates a fully personalised Sri Lanka itinerary in seconds — completely free!
+
+        **How it works:**
+        1. Tell us your **trip length** (2–21 days)
+        2. Set your **budget** ($400–$8,000+)
+        3. Choose your **interests** (Beach, Wildlife, Culture, Adventure, Wellness...)
+        4. Click **Generate** — get a complete day-by-day plan in 10 seconds!
+
+        **What you get:**
+        ✅ Day-by-day itinerary with specific activities
+        ✅ Real hotel and restaurant recommendations
+        ✅ Transport instructions for each day
+        ✅ Estimated budget breakdown
+        ✅ Packing tips for your trip type
+
+        **It's free and instant** — no sign-up needed to use the planner!
+
+        Go to **[AI Planner →](#/planner)** to try it now. What's your rough trip length?
+
+  utter_ask_contact:
+    - text: |
+        📞 **Contact CeylonTours:**
+
+        We're always happy to help plan your perfect trip!
+
+        📧 **Email:** hello@ceylontours.lk
+        📱 **WhatsApp:** +94 77 123 4567
+        🌐 **Website:** ceylontours.lk
+
+        **Office hours:** Mon–Sat, 9am–6pm (Sri Lanka time, UTC+5:30)
+
+        **Response time:** We reply to all enquiries within 2 hours during office hours.
+
+        You can also use the **AI Planner** on our website to get an instant personalised itinerary — available 24/7!
+
+        Is there anything specific you'd like to ask our team about?
+
+  utter_out_of_scope:
+    - text: "I'm Maya, CeylonTours' Sri Lanka travel expert! I can only help with Sri Lanka travel questions — destinations, transport, visas, weather, food and booking. What would you like to know about Sri Lanka? 😊"
+    - text: "That's outside my area of expertise! I specialise in Sri Lanka travel. Ask me about beaches, wildlife, culture, transport, visas or booking a trip — I'd love to help! 🌴"
+
+  utter_fallback:
+    - text: "I'm not sure I understood that. Could you rephrase? I can help with Sri Lanka destinations, best time to visit, transport, visa requirements, food, activities, safety and booking. What would you like to know?"
+    - text: "Hmm, I didn't quite catch that! Try asking about specific destinations (Sigiriya, Ella, Yala...), activities (surfing, whale watching, safaris...), or practical info (visa, budget, transport). What interests you most?"
+
+# ── Actions ────────────────────────────────────────────────────
+actions:
+  - action_default_fallback
+  - action_session_start
+
+# ── Session config ─────────────────────────────────────────────
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
